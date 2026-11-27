@@ -35,31 +35,24 @@ public class Ikan {
 }
 
 class Koi extends Ikan {
-
     public Koi(int harga, int stok) {
         super("Ikan Koi", harga, stok);
     }
 }
 
-
 class Cupang extends Ikan {
-
     public Cupang(int harga, int stok) {
         super("Ikan Cupang", harga, stok);
     }
 }
 
-
 class Guppy extends Ikan {
-
     public Guppy(int harga, int stok) {
         super("Ikan Guppy", harga, stok);
     }
 }
 
-
 class Molly extends Ikan {
-
     public Molly(int harga, int stok) {
         super("Ikan Molly", harga, stok);
     }

@@ -35,48 +35,35 @@ public class penjualan {
             switch (pilihan) {
 
                 case 1:
-
                     pengelolaan.tampilDaftarIkan();
-
                     break;
 
                 case 2:
-
                     pengelolaan.tambahIkan(input);
-
                     break;
 
                 case 3:
-
                     pengelolaan.hapusIkan(input);
-
                     break;
 
                 case 4:
-
                     pengelolaan.editStok(input);
-
                     break;
 
                 case 5:
-
                     transaksi.penjualanIkan(
                         input,
                         pengelolaan
                     );
-
                     break;
 
                 case 0:
-
                     System.out.println(
                         "Program selesai."
                     );
-
                     break;
 
                 default:
-
                     System.out.println(
                         "Pilihan tidak valid."
                     );

@@ -25,7 +25,6 @@ public class Transaksi {
     ) {
 
         if (pengelolaan.getJumlahIkan() == 0) {
-
             System.out.println("Belum ada data ikan.");
             return;
         }
@@ -34,7 +33,6 @@ public class Transaksi {
         String pembeli = input.nextLine();
 
         if (pembeli.isEmpty()) {
-
             System.out.println("Nama pembeli harus diisi.");
             return;
         }
@@ -53,36 +51,31 @@ public class Transaksi {
             return;
         }
 
-        // Mengambil objek subclass melalui tipe Ikan
         Ikan ikan = pengelolaan.getIkan(nomor - 1);
 
         System.out.print("Jumlah pembelian: ");
         int jumlah = input.nextInt();
 
         if (jumlah <= 0) {
-
             input.nextLine();
-
             System.out.println("Jumlah harus lebih dari 0.");
             return;
         }
 
         if (jumlah > ikan.getStok()) {
-
             input.nextLine();
-
             System.out.println("Stok ikan tidak mencukupi.");
             return;
         }
 
-        int total =
-            hitungTotal(ikan.getHarga(), jumlah);
+        int total = hitungTotal(
+            ikan.getHarga(),
+            jumlah
+        );
 
-        int diskon =
-            hitungDiskon(total);
+        int diskon = hitungDiskon(total);
 
-        int bayar =
-            total - diskon;
+        int bayar = total - diskon;
 
         System.out.println("Total harga : Rp " + total);
         System.out.println("Diskon      : Rp " + diskon);
