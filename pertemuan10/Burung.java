@@ -8,16 +8,16 @@ public class Burung extends Hewan {
 
     @Override
     protected void bergerak() {
-        System.out.println(nama + " sedang terbang.");
+        System.out.println(getNama() + " sedang terbang.");
     }
 
     @Override
     protected void bersuara() {
-        System.out.println(nama + " sedang berkicau.");
+        System.out.println(getNama() + " sedang berkicau.");
     }
 
     @Override
     protected void berkembangBiak() {
-        System.out.println(nama + " berkembang biak dengan bertelur.");
+        System.out.println(getNama() + " berkembang biak dengan bertelur.");
     }
 }

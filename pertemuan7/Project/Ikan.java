@@ -1,3 +1,5 @@
+package pertemuan7.project;
+
 public class Ikan {
     private String nama;
     private int harga;

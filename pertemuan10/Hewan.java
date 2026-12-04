@@ -2,10 +2,13 @@ package pertemuan10;
 
 public class Hewan {
 
-    protected String nama;
+    private String nama;
 
     public Hewan(String nama) {
         this.nama = nama;
+    }
+    public String getNama() {
+        return nama;
     }
 
     protected void bergerak() {

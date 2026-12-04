@@ -8,16 +8,16 @@ public class Anjing extends Hewan {
 
     @Override
     protected void bergerak() {
-        System.out.println(nama + " sedang berlari.");
+        System.out.println(getNama() + " sedang berlari.");
     }
 
     @Override
     protected void bersuara() {
-        System.out.println(nama + " sedang menggonggong.");
+        System.out.println(getNama() + " sedang menggonggong.");
     }
 
     @Override
     protected void berkembangBiak() {
-        System.out.println(nama + " berkembang biak dengan melahirkan.");
+        System.out.println(getNama() + " berkembang biak dengan melahirkan.");
     }
 }

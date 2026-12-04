@@ -1,3 +1,5 @@
+package pertemuan7.project;
+
 import java.util.Scanner;
 
 public class Transaksi {

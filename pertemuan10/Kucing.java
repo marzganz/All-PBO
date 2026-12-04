@@ -8,16 +8,16 @@ public class Kucing extends Hewan {
 
     @Override
     protected void bergerak() {
-        System.out.println(nama + " sedang berjalan.");
+        System.out.println(getNama() + " sedang berjalan.");
     }
 
     @Override
     protected void bersuara() {
-        System.out.println(nama + " sedang mengeong.");
+        System.out.println(getNama() + " sedang mengeong.");
     }
 
     @Override
     protected void berkembangBiak() {
-        System.out.println(nama + " berkembang biak dengan melahirkan.");
+        System.out.println(getNama() + " berkembang biak dengan melahirkan.");
     }
 }
