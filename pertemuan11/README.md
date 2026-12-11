@@ -1,23 +1,15 @@
 # Latihan Pertemuan 11 --- Exception Handling
 
-Berikut adalah soal dan jawaban latihan Exception Handling menggunakan
-bahasa Java.
-
-------------------------------------------------------------------------
-
-## Soal 1 --- Tebak Output (`try`, `catch`, `finally`)
-
-**Soal**
+## Soal 1 --- Tebak Output (try, catch, finally)
 
 Perhatikan potongan kode berikut. Tuliskan output lengkap yang akan
-muncul di console saat program dijalankan. Jelaskan juga apakah baris
-`"B"` ikut tercetak atau tidak beserta alasannya.
+muncul di console saat program dijalankan, lalu jelaskan singkat apakah
+baris "B" ikut tercetak atau tidak beserta alasannya.
 
 ``` java
 public class Soal1 {
     public static void main(String[] args) {
         int[] angka = {10, 20, 30};
-
         try {
             System.out.println("A");
             System.out.println(angka[3]);
@@ -27,15 +19,12 @@ public class Soal1 {
         } finally {
             System.out.println("D");
         }
-
         System.out.println("E");
     }
 }
 ```
 
-**Jawaban**
-
-Output yang muncul:
+### Output yang akan muncul :
 
 ``` text
 A
@@ -44,50 +33,44 @@ D
 E
 ```
 
-**Apakah huruf B ikut tercetak?**
+### Apakah huruf B ikut tercetak?
 
-Tidak. Program mengalami error saat menjalankan `angka[3]` karena indeks
-array yang tersedia hanya `0`, `1`, dan `2`. Ketika exception terjadi,
-program langsung keluar dari blok `try` dan menjalankan blok `catch`.
-Karena itu, perintah untuk mencetak `"B"` tidak sempat dijalankan.
+Tidak. Karena terjadi error pada angka\[3\], program langsung keluar
+dari blok try dan masuk ke catch. Akibatnya, perintah
+System.out.println("B"); tidak sempat dijalankan.
 
 ------------------------------------------------------------------------
 
 ## Soal 2 --- Identifikasi Jenis Exception
 
-**Soal**
-
 Sebutkan nama class Exception di Java yang akan muncul pada
-masing-masing potongan kode berikut.
+masing-masing potongan kode berikut:
 
 1.  `int hasil = 15 / 0;`
 2.  `String nama = null; System.out.println(nama.length());`
 3.  `int nilai = Integer.parseInt("sepuluh");`
 4.  `int[] data = {1, 2}; System.out.println(data[5]);`
 
-**Jawaban**
+### JAWABAN :
 
-1.  `ArithmeticException` --- terjadi karena pembagian dengan angka nol.
-2.  `NullPointerException` --- terjadi karena method `length()`
-    dipanggil pada variabel yang bernilai `null`.
-3.  `NumberFormatException` --- terjadi karena teks `"sepuluh"` tidak
-    dapat diubah menjadi bilangan bulat.
-4.  `ArrayIndexOutOfBoundsException` --- terjadi karena program
-    mengakses indeks array yang berada di luar batas.
+1.  `int hasil = 15 / 0;` \| `ArithmeticException`
+2.  `String nama = null; System.out.println(nama.length())` \|
+    `NullPointerException`
+3.  `int nilai = Integer.parseInt("sepuluh");` \|
+    `NumberFormatException`
+4.  `int[] data = {1, 2}; System.out.println(data[5]);` \|
+    `ArrayIndexOutOfBoundsException`
 
 ------------------------------------------------------------------------
 
 ## Soal 3 --- Cari dan Perbaiki Bug (Debugging)
 
-**Soal**
-
-Kode berikut bermaksud meminta input umur berupa angka secara berulang
-sampai input valid. Namun, terdapat dua kesalahan pada kode tersebut.
+Kode di bawah ini bermaksud meminta input umur berupa angka secara
+berulang sampai valid. Namun terdapat 2 kesalahan pada kode tersebut.
 Temukan keduanya, jelaskan penyebabnya, lalu tulis versi perbaikannya.
 
 ``` java
 Scanner sc = new Scanner(System.in);
-
 while (true) {
     try {
         System.out.print("Masukkan umur: ");
@@ -102,11 +85,11 @@ while (true) {
 }
 ```
 
-**Jawaban**
+### JAWABAN :
 
-Terdapat dua kesalahan pada kode tersebut.
+Terdapat 2 kesalahan pada kode tersebut.
 
-**1. Urutan blok `catch` salah**
+### Kesalahan pertama: Urutan catch salah.
 
 ``` java
 catch (Exception e) {
@@ -116,25 +99,23 @@ catch (Exception e) {
 }
 ```
 
-`Exception` merupakan induk dari `InputMismatchException`. Jika
-`catch (Exception e)` diletakkan lebih dahulu, exception dengan jenis
-`InputMismatchException` sudah tertangkap oleh blok tersebut. Akibatnya,
-blok `catch (InputMismatchException e)` tidak dapat dijalankan. Oleh
-karena itu, blok `catch` yang lebih spesifik harus ditulis lebih dahulu.
+Penyebabnya adalah Exception merupakan induk dari
+InputMismatchException. Jadi, ketika catch (Exception e) diletakkan
+lebih dahulu, InputMismatchException sudah tertangkap oleh blok
+tersebut. Akibatnya, blok catch (InputMismatchException e) tidak bisa
+dijalankan.
 
-**2. Input yang salah belum dibersihkan**
+### Kesalahan kedua: Scanner tidak membersihkan input yang salah.
 
-Saat pengguna memasukkan teks seperti `"abc"`, `Scanner` akan
-menghasilkan `InputMismatchException`. Input yang salah tersebut masih
-tertinggal di dalam scanner. Untuk membuangnya, gunakan `sc.next()` di
-dalam blok `catch`.
+Ketika pengguna memasukkan huruf, misalnya "abc", Scanner akan mengalami
+InputMismatchException. Input yang salah tersebut masih tertinggal dan
+harus dibuang menggunakan: `sc.next();`
 
-**Kode yang sudah diperbaiki**
+### Kode yang sudah diperbaiki :
 
 ``` java
 import java.util.Scanner;
 import java.util.InputMismatchException;
-
 public class Soal3 {
     public static void main(String[] args) {
 
@@ -162,48 +143,40 @@ public class Soal3 {
 
 ------------------------------------------------------------------------
 
-## Soal 4 --- Penggunaan `throw` dan `throws`
+## Soal 4 --- Penggunaan throw dan throws
 
-**Soal**
+Buatlah sebuah method public static void tarikSaldo(int saldo, int
+jumlah) throws Exception dengan ketentuan:
 
-Buat method
-`public static void tarikSaldo(int saldo, int jumlah) throws Exception`
-dengan ketentuan:
+-   Jika jumlah \<= 0, lempar exception dengan pesan "Jumlah penarikan
+    harus lebih dari 0".
+-   Jika jumlah \> saldo, lempar exception dengan pesan "Saldo tidak
+    mencukupi".
+-   Jika valid, tampilkan "Penarikan berhasil. Sisa saldo:" + (saldo -
+    jumlah).
 
--   Jika `jumlah <= 0`, lempar exception dengan pesan
-    `"Jumlah penarikan harus lebih dari 0"`.
--   Jika `jumlah > saldo`, lempar exception dengan pesan
-    `"Saldo tidak mencukupi"`.
--   Jika input valid, tampilkan `"Penarikan berhasil. Sisa saldo: "`
-    diikuti hasil pengurangan saldo dengan jumlah penarikan.
+Kemudian panggil method tersebut dari main() di dalam blok try-catch
+(uji dengan kasus gagal, misalnya tarikSaldo(50000, 100000)) dan
+tampilkan pesan error menggunakan e.getMessage().
 
-Kemudian, panggil method tersebut dari `main()` menggunakan blok
-`try-catch`. Uji dengan kasus gagal, misalnya
-`tarikSaldo(50000, 100000)`, dan tampilkan pesan error menggunakan
-`e.getMessage()`.
-
-**Jawaban**
+### JAWABAN :
 
 ``` java
 public class Soal4 {
-
     public static void tarikSaldo(int saldo, int jumlah) throws Exception {
 
         if (jumlah <= 0) {
             throw new Exception("Jumlah penarikan harus lebih dari 0");
         }
-
         if (jumlah > saldo) {
             throw new Exception("Saldo tidak mencukupi");
         }
-
         System.out.println("Penarikan berhasil. Sisa saldo: " + (saldo - jumlah));
     }
 
     public static void main(String[] args) {
         try {
             tarikSaldo(50000, 100000);
-
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -211,7 +184,7 @@ public class Soal4 {
 }
 ```
 
-**Output**
+### OUTPUT
 
 ``` text
 Error: Saldo tidak mencukupi
@@ -219,25 +192,20 @@ Error: Saldo tidak mencukupi
 
 ------------------------------------------------------------------------
 
-## Soal 5 --- Praktik Ngoding (Multi-catch, Loop, dan `finally`)
+## Soal 5 --- Praktik Ngoding (Multi-catch + Loop + finally)
 
-**Soal**
-
-Buat program Java sederhana yang meminta pengguna memasukkan dua
-bilangan bulat `a` dan `b` melalui `Scanner`, kemudian menampilkan hasil
-pembagian `a / b`.
-
+Buat program Java sederhana yang meminta user memasukkan dua bilangan
+bulat a dan b melalui Scanner, lalu menampilkan hasil pembagian a / b.
 Ketentuan:
 
-1.  Tangani input yang bukan angka menggunakan `InputMismatchException`.
-2.  Tangani kondisi ketika `b` bernilai `0` menggunakan
-    `ArithmeticException`.
-3.  Gunakan `while (true)` agar pengguna diminta mengulang input sampai
+1.  Tangani jika user memasukkan bukan angka (InputMismatchException).
+2.  Tangani jika b bernilai 0 (ArithmeticException).
+3.  Gunakan while (true) agar user diminta mengulang input sampai
     pembagian berhasil.
-4.  Gunakan blok `finally` untuk mencetak
-    `"--- Proses pengecekan selesai ---"` pada setiap percobaan.
+4.  Gunakan blok finally untuk mencetak "--- Proses pengecekan selesai
+    ---" pada setiap percobaan.
 
-**Jawaban**
+### JAWABAN :
 
 ``` java
 import java.util.Scanner;
@@ -259,6 +227,7 @@ public class Soal5 {
                 int hasil = a / b;
 
                 System.out.println("Hasil pembagian: " + hasil);
+
                 break;
 
             } catch (InputMismatchException e) {
@@ -278,7 +247,7 @@ public class Soal5 {
 }
 ```
 
-**Contoh Output**
+### OUTPUT
 
 ``` text
 Masukkan bilangan a: 10
