@@ -93,5 +93,7 @@ public class PenjualanIkanHias {
 
             cetakStruk(namaPembeli, namaIkan, jumlah, total, diskon, bayar);
         }
+
+        input.close();
     }
 }
